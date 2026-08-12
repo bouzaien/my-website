@@ -264,5 +264,7 @@ plugins_js  = []
 ## Marketing
 ############################
 [marketing]
-  google_analytics = "UA-159372732-1"
+  # NOTE: the theme only injects this directly when google_tag_manager is empty.
+  # Since GTM is set below, GA4 must be configured as a tag inside the GTM-KJH82KZ container instead.
+  google_analytics = "G-1M6JHZ0SPH"
   google_tag_manager = "GTM-KJH82KZ"
