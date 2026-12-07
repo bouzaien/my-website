@@ -1,6 +1,6 @@
 ---
-title: "Reddit Monitor: Keyword and Brand Alerts for Reddit"
-summary: Watches chosen subreddits for a product, brand or topic, sends a push alert when it comes up, and charts mentions over time. Runs on free tiers with no server to maintain.
+title: "Reddit Monitor: Keyword and Brand Monitoring for Reddit"
+summary: Watches chosen subreddits for a product, brand or topic, collects every mention and charts them over time. Runs on free tiers with no server to maintain.
 tags:
   - Apps
   - Automation
@@ -34,19 +34,19 @@ gallery_item:
   image: 05-dark.png
   caption: "Dark mode follows the system"
 ---
-Reddit Monitor tells you when people talk about your product, brand or topic on Reddit. Each watch has a name, a few subreddits and the keywords to look for; new posts and comments are checked every 20 minutes.
+Reddit Monitor shows when people talk about your product, brand or topic on Reddit. Each watch has a name, a few subreddits and the keywords to look for; new posts and comments are checked every 20 minutes.
 
 ## What it does
 
-- **Push alerts:** one alert per watch when there's something new, for example "Quillfern: 3 new mentions in r/notetaking, r/productivity".
 - **Mentions over time:** a chart of the last 30 days, then each mention grouped by day with the keyword highlighted and a link to the thread.
 - **Precise matching:** whole words in any case, phrases, and terms that leave a mention out (such as "hiring" or "giveaway").
-- **Filters:** by day, subreddit, keyword, posts or comments, with "New" marks since your last visit.
+- **What's new:** each watch shows how many mentions arrived since your last visit, and marks them "New".
+- **Filters:** by day, subreddit, keyword, posts or comments.
 - **About topics, not people:** it keeps the text around the keyword, the subreddit, the time and the score, never the author.
 
 ## How it runs
 
-A scheduled GitHub Action fetches each subreddit's new posts and comments from [Arctic Shift](https://github.com/ArthurHeitmann/arctic_shift), an independent Reddit archive, and matches them against every watch. Matches are stored in the repository, alerts go out through [ntfy](https://ntfy.sh), and the viewer is a static page on Netlify behind a login. Watches are added and removed from the viewer through two small serverless functions.
+A scheduled GitHub Action fetches each subreddit's new posts and comments from [Arctic Shift](https://github.com/ArthurHeitmann/arctic_shift), an independent Reddit archive, and matches them against every watch. Matches are stored in the repository, and the viewer is a static page on Netlify behind a login. Watches are added and removed from the viewer through two small serverless functions.
 
 ## Demo
 
