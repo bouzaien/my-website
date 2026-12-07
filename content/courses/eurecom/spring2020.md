@@ -11,7 +11,6 @@ weight = 20
     weight = 1
 +++
 
-[Transcript](/files/transcript-spring2020.pdf)
 
 ### AML
 Algorithmic Machine Learning ( [Challeges](https://gitlab.eurecom.fr/bouzaien/algorithmic-machine-learning) )

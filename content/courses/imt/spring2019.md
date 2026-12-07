@@ -11,7 +11,6 @@ weight = 40
     weight = 1
 +++
 
-[Transcript](/files/transcript-fall2018.pdf)
 <br><br>
 
 
