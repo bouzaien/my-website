@@ -7,7 +7,7 @@ tags:
   - JavaScript
   - GitHub Actions
 date: "2026-12-07T00:00:00Z"
-weight: 8
+weight: 5
 authors:
   - admin
 

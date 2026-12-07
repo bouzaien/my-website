@@ -7,7 +7,7 @@ tags:
   - JavaScript
   - Maps
 date: "2026-11-05T00:00:00Z"
-weight: 4
+weight: 6
 authors:
   - admin
 

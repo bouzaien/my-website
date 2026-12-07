@@ -7,7 +7,7 @@ tags:
   - JavaScript
   - Firebase
 date: "2026-12-03T00:00:00Z"
-weight: 3
+weight: 4
 authors:
   - admin
 

@@ -7,7 +7,7 @@ tags:
   - Maps
   - Data Visualization
 date: "2026-09-03T00:00:00Z"
-weight: 6
+weight: 7
 authors:
   - admin
 
