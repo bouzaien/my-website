@@ -1,0 +1,7 @@
+{{/* Gallery lightbox opens from the tapped thumbnail and closes back into it (unless reduced motion). */}}
+<script>
+  if (window.jQuery && jQuery.fancybox) {
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    jQuery.extend(jQuery.fancybox.defaults, { animationEffect: still ? false : 'zoom', animationDuration: 250, transitionEffect: still ? false : 'slide' });
+  }
+</script>
