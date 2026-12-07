@@ -3,9 +3,9 @@
 widget = "accomplishments"  # See https://sourcethemes.com/academic/docs/page-builder/
 headless = true  # This file represents a page section.
 active = true  # Activate this widget? true/false
-weight = 40  # Order that this section will appear.
+weight = 10  # Only section on this page.
 
-title = "Accomplish&shy;ments"
+title = "Certificates"
 subtitle = "Online learning certificates and other achievements."
 
 # Date format

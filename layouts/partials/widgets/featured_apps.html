@@ -1,0 +1,37 @@
+{{/* Featured apps: the first `content.count` projects tagged `content.tag`, in weight order (the theme's
+     `pages` widget can only sort by date). Cards reuse the site's portfolio_li_card override, and a link
+     at the end points to the full list. Used by content/home/apps.md. */}}
+{{ $st := .page }}
+{{ $tag := $st.Params.content.tag | default "Apps" }}
+{{ $count := $st.Params.content.count | default 3 }}
+{{ $all := where (where site.RegularPages "Type" "project") "Params.tags" "intersect" (slice $tag) }}
+{{ $items := first $count $all.ByWeight }}
+
+{{/* The theme only draws a section heading for its own widget types, so this one draws its own. */}}
+<div class="row justify-content-center">
+<div class="col-12 section-heading text-center">
+  {{ with $st.Title }}<h1>{{ . }}</h1>{{ end }}
+  {{ with $st.Params.subtitle }}<p>{{ . }}</p>{{ end }}
+</div>
+<div class="col-12">
+  {{ with $st.Content }}{{ . }}{{ end }}
+
+  <div class="isotope projects-container js-layout-masonry featured-apps">
+    {{ range $idx, $item := $items }}
+      {{ $link := $item.RelPermalink }}
+      {{ $target := "" }}
+      {{ if $item.Params.external_link }}
+        {{ $link = $item.Params.external_link }}
+        {{ $target = "target=\"_blank\" rel=\"noopener\"" }}
+      {{ end }}
+      {{ partial "portfolio_li_card" (dict "widget" $st "index" $idx "item" $item "link" $link "target" $target) }}
+    {{ end }}
+  </div>
+
+  {{ with $st.Params.content.all_link }}
+  <div class="see-all">
+    <a href="{{ . | relURL }}">See all {{ len $all }} apps <i class="fas fa-angle-right"></i></a>
+  </div>
+  {{ end }}
+</div>
+</div>

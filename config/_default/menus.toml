@@ -3,59 +3,60 @@
 #     desired widget in your `content/home/` folder.
 #   The weight parameter defines the order that the links will appear in.
 
+# Top bar: current work first; older material is grouped under "More".
 [[main]]
-  name = "Home"
+  name = "About"
   url = "#about"
   weight = 10
 
 [[main]]
-  name = "Posts"
-  url = "#posts"
+  name = "Apps"
+  url = "portfolio/"
   weight = 20
 
 [[main]]
-  name = "School projects"
-  url = "#projects"
+  name = "Experience"
+  url = "#experience"
   weight = 30
 
 [[main]]
-  name = "Portfolio"
-  url = "portfolio/"
-  weight = 35
-
-# Experience is a dropdown grouping the work history, accomplishments and courses.
-[[main]]
-  name = "Experience"
-  identifier = "experience"
+  name = "Aerial"
+  url = "aerial/"
   weight = 40
 
 [[main]]
-  name = "Work experience"
-  url = "#experience"
-  parent = "experience"
-  weight = 41
+  name = "More"
+  identifier = "more"
+  weight = 50
 
 [[main]]
-  name = "Accomplishments"
-  url = "#accomplishments"
-  parent = "experience"
-  weight = 42
+  name = "Posts"
+  url = "post/"
+  parent = "more"
+  weight = 51
 
 [[main]]
-  name = "Courses"
+  name = "School projects"
+  url = "school-projects/"
+  parent = "more"
+  weight = 52
+
+[[main]]
+  name = "Courses & notes"
   url = "courses/"
-  parent = "experience"
-  weight = 43
+  parent = "more"
+  weight = 53
 
-# [[main]]
-#   name = "Publications"
-#   url = "#featured"
-#   weight = 40
+[[main]]
+  name = "Certificates"
+  url = "certificates/"
+  parent = "more"
+  weight = 54
 
-#[[main]]
-#  name = "Contact"
-#  url = "#contact"
-#  weight = 60
+[[main]]
+  name = "Contact"
+  url = "#contact"
+  weight = 60
 
 # Link to a PDF of your resume/CV from the menu.
 # To enable, copy your resume/CV to `static/files/cv.pdf` and uncomment the lines below.
