@@ -14,7 +14,7 @@
   weight = 20
 
 [[main]]
-  name = "Projects"
+  name = "School projects"
   url = "#projects"
   weight = 30
 
@@ -23,20 +23,29 @@
   url = "portfolio/"
   weight = 35
 
+# Experience is a dropdown grouping the work history, accomplishments and courses.
 [[main]]
-  name = "Accomplishments"
-  url = "#accomplishments"
+  name = "Experience"
+  identifier = "experience"
   weight = 40
 
 [[main]]
-  name = "Experience"
+  name = "Work experience"
   url = "#experience"
-  weight = 50
+  parent = "experience"
+  weight = 41
+
+[[main]]
+  name = "Accomplishments"
+  url = "#accomplishments"
+  parent = "experience"
+  weight = 42
 
 [[main]]
   name = "Courses"
   url = "courses/"
-  weight = 60
+  parent = "experience"
+  weight = 43
 
 # [[main]]
 #   name = "Publications"
