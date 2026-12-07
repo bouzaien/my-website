@@ -52,6 +52,8 @@ A planning tool for a drone videographer: every filming gig goes from first cont
 
 *Try it with sample data: the **Live demo** button opens the app in demo mode, where nothing is saved.*
 
+I built it for my own drone filming; some of the results are on the [Aerial](/aerial/) page.
+
 ## Demo
 
 {{< demo caption="The gig pipeline, the details of an event, then the agenda, finances and drone map." >}}
