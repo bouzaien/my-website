@@ -21,10 +21,10 @@ Deep Learning  ( [Notes](/files/notes/dl-notes.pdf) )
 ### FormalMet
 FormalMethods - Formal specification and verification of systems ( [Notes](/files/notes/formalmeth-notes.pdf) )
 ### MALCOM
-Machine Learning for Communication systems ( [Exam](/files/notes/malcom-exam.pdf) )
+Machine Learning for Communication systems
 ### Speech
-Speech and audio processing  ( [Notes](/files/notes/speech-notes.pdf) | [Exam](/files/notes/speech-exam.pdf) )
+Speech and audio processing  ( [Notes](/files/notes/speech-notes.pdf) )
 ### WebSem
-An Introduction to Semantic Web technologies  ( [Notes](/files/notes/websem-notes.pdf) | [Exam](/files/notes/websem-exam.pdf) )
+An Introduction to Semantic Web technologies  ( [Notes](/files/notes/websem-notes.pdf) )
 
 <a href="https://www.buymeacoffee.com/bouzaien" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-blue.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
