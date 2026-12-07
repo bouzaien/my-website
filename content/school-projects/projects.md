@@ -3,10 +3,10 @@
 widget = "portfolio"  # See https://sourcethemes.com/academic/docs/page-builder/
 headless = true  # This file represents a page section.
 active = true  # Activate this widget? true/false
-weight = 30  # Order that this section will appear.
+weight = 10  # Only section on this page.
 
-title = "Projects"
-subtitle = ""
+title = "School projects"
+subtitle = "Projects from my engineering studies at IMT Atlantique, EURECOM and ETH Zürich."
 
 [content]
   # Page type to display. E.g. project.

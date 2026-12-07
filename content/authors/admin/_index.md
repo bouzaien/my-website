@@ -75,3 +75,13 @@ user_groups:
 I'm a software engineer at Dassault Systèmes in Paris, working on Java backends and large-scale data pipelines (Spring Boot, Kafka, HBase) for a platform that indexes more than 50 million industrial components.
 
 I also design and build full-stack web applications, from real-time collaborative apps to offline-first PWAs.
+
+<div class="about-actions">
+  <a class="btn btn-primary" href="/portfolio/">See my apps</a>
+  <a class="btn btn-outline-primary" href="/#contact">Contact me</a>
+</div>
+
+<style>
+  .about-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0 1.5rem; }
+  .about-actions .btn { min-height: 44px; display: inline-flex; align-items: center; }
+</style>
