@@ -10,32 +10,32 @@ authors:
 superuser: true
 
 # Role/position
-role: Master of Science in Engineering Student
+role: Software Engineer
 
 # Organizations/Affiliations
 organizations:
-- name: IMT Atlantique (formerly Télécom Bretagne)
-  url: "https://www.imt-atlantique.fr/en"
+- name: Dassault Systèmes
+  url: "https://www.3ds.com/"
 
 # Short bio (displayed in user profile at end of posts)
-bio: A self-motivated graduate student in Engineering at IMT Atlantique.
+bio: "Software engineer: Java backends, data pipelines and full-stack web applications."
 
 interests:
-- Artificial Intelligence/ML
-- Programming
-- Data Visualization
+- Backend engineering
+- Large-scale data processing
+- Full-stack web applications
 
 education:
   courses:
-  - course: Exchange Student in Computer Science
+  - course: Engineering Degree (MSc), Data Science track, GPA 3.89/4
+    institution: IMT Atlantique & EURECOM
+    year: 2018 - 2021
+  - course: Swiss-European Mobility Programme, Computer Science
     institution: ETH Zürich
     year: 2020 - 2021
-  - course: Data Science and Engineering Track
-    institution: EURECOM
-    year: 2019 - 2020
-  - course: Master of Science in Engineering
-    institution: IMT Atlantique
-    year: 2018 - 2021
+  - course: Preparatory Classes in Mathematics & Physics
+    institution: IPEST, Tunis
+    year: 2016 - 2018
 
 # Social/Academic Networking
 # For available icons, see: https://sourcethemes.com/academic/docs/page-builder/#icons
@@ -44,16 +44,13 @@ education:
 social:
 - icon: envelope
   icon_pack: fas
-  link: mailto:mokhles.bouzaien@imt-atlantique.net  # For a direct email link, use "mailto:test@example.org".
+  link: mailto:contact@bouzaien.com  # For a direct email link, use "mailto:test@example.org".
 - icon: linkedin
   icon_pack: fab
   link: https://www.linkedin.com/in/mokhles-bouzaien/
 - icon: github
   icon_pack: fab
   link: https://github.com/bouzaien
-- icon: twitter
-  icon_pack: fab
-  link: https://twitter.com/m_bouzaien
 - icon: gitlab
   icon_pack: fab
   link: https://gitlab.eurecom.fr/bouzaien
@@ -66,7 +63,7 @@ social:
   link: files/cv.pdf
 
 # Enter email to display Gravatar (if Gravatar enabled in Config)
-email: "mokhles.bouzaien@imt-atlantique.net"
+email: "contact@bouzaien.com"
 
 # Organizational groups that you belong to (for People widget)
 #   Set this to `[]` or comment out if you are not using People widget.
@@ -75,4 +72,6 @@ user_groups:
 - Visitors
 ---
 
-Mokhles Bouzaien is a Master of Science in Engineering student at IMT Atlantique, specialized in Data Science. He is interested in new technologies. He likes playing around with data to plot and visualize it using Python. On special occasions, he uses open source tools such as TensorFlow for ML projects.
+I'm a software engineer at Dassault Systèmes in Paris, working on Java backends and large-scale data pipelines (Spring Boot, Kafka, HBase) for a platform that indexes more than 50 million industrial components.
+
+I also design and build full-stack web applications, from real-time collaborative apps to offline-first PWAs.

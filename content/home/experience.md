@@ -18,6 +18,23 @@ date_format = "Jan 2006"
 #   Leave `date_end` empty if it's your current employer.
 #   Begin/end multi-line descriptions with 3 quotes `"""`.
 [[experience]]
+  title = "Software Engineer"
+  company = "Dassault Systèmes"
+  company_url = "https://www.3ds.com/"
+  location = "Paris, France"
+  date_start = "2021-11-01"
+  date_end = ""
+  description = """
+  PartSupply / PartSupplyContent, within the 3DEXPERIENCE platform:
+
+  * Building and maintaining a cloud platform that processes and enriches industrial component catalogs: more than 50 million components stored and indexed (metadata, 3D signatures, thumbnails, 3D geometry).
+  * TraceParts integration: REST client, incremental crawl jobs and catalog synchronization.
+  * Evolving backend APIs (user preferences, configurable attributes, component comparison) and processing pipelines (Java, Spring Boot, HBase, Kafka).
+  * Operational monitoring probes (Kafka lag, pipeline health) and production incident fixes.
+  * Unit and integration tests, performance optimizations and data migrations.
+  """
+
+[[experience]]
   title = "Software Developing Trainee"
   company = "Imeon Energy"
   company_url = "https://imeon-energy.com/"
@@ -61,7 +78,7 @@ date_format = "Jan 2006"
   date_start = "2021-03-01"
   date_end = "2021-08-31"
   description = """
-  Developing a pipeline for processing, stroring and enriching data of mechanical and electronic components on a very large scale. Identify similar characteristics of different components in order to facilitate navigation, suggestion or comparison of content.
+  Developing a pipeline for processing, storing and enriching data of mechanical and electronic components on a very large scale. Identifying similar characteristics of different components in order to facilitate navigation, suggestion or comparison of content.
   """
 
 +++

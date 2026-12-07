@@ -41,7 +41,7 @@ slides: example
 ---
 
 
-# Mr. Robot — Always ready!
+# Mr. Robot: always ready!
 
 ## Introduction
 

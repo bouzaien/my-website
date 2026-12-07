@@ -23,7 +23,7 @@ subtitle = ""
   
   [[content.filter_button]]
     name = "All"
-    tag = "*"
+    tag = "*:not(.js-id-Apps)"
   
   [[content.filter_button]]
     name = "Machine Learning"
