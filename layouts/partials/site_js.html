@@ -24,8 +24,8 @@
       {{ if $.Scratch.Get "highlight_enabled" }}
         {{ $v := $js.highlight.version }}
         {{ printf "<script src=\"%s\" integrity=\"%s\" crossorigin=\"anonymous\"></script>" (printf $js.highlight.url $v) $js.highlight.sri | safeHTML }}
-        {{/* Integrity hashes for the highlight.js 10.2.0 language files; a language not listed loads without a check */}}
-        {{ $langSRI := dict "r" "sha384-fzynIBFTXouN5sCW5v9wGA9w2UjgdNB4R93TBffnKKFRZ/cLgfE+XyOu4l3MCwEB" }}
+        {{/* Integrity hashes for the highlight.js language files (version in data/assets.toml; update both together); a language not listed loads without a check */}}
+        {{ $langSRI := dict "r" "sha384-j1mMclIlLlf9RpzERV88BwphcRy2sHE7BcAysuKhG+mlJmfAWmhYoyeDuKNKSQYh" }}
         {{ range site.Params.highlight_languages }}
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/{{ $v }}/languages/{{ . }}.min.js"{{ with index $langSRI . }} integrity="{{ . }}"{{ end }} crossorigin="anonymous"></script>
         {{ end }}
