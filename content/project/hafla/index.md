@@ -8,7 +8,7 @@ tags:
   - Supabase
   - Real-time
 date: "2026-12-04T00:00:00Z"
-weight: 2
+weight: 1
 authors:
   - admin
 

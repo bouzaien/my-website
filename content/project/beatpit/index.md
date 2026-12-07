@@ -9,7 +9,7 @@ tags:
   - PostgreSQL
   - React
 date: "2026-08-12T00:00:00Z"
-weight: 1
+weight: 2
 authors:
   - admin
 
