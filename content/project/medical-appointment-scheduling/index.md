@@ -52,7 +52,7 @@ A persistent desktop application for running a medical practice. It handles:
 - **Visits** (consultations) between doctors and patients, with their price
 - **Prescriptions** written during a visit: medication, dosage, duration and instructions
 
-Each record has a searchable list, a detail card and an add/edit form, with a sidebar to switch between them and a light and a dark theme.
+Each record has a searchable list, a detail card and an add/edit form, with a sidebar to switch between them and a light and a dark theme that follows the system setting. Keyboard shortcuts cover the frequent actions: Ctrl+1 to 4 to switch screens, Ctrl+N for a new record, Ctrl+F to search, Enter to edit and Delete to delete.
 
 ## How it's built
 
