@@ -8,6 +8,7 @@ import avatar from '../assets/avatar.jpg';
 import aerial1 from '../content/aerial/gallery/05-star-tents.jpg';
 import aerial2 from '../content/aerial/gallery/01-chateau-blue-hour.jpg';
 import aerial3 from '../content/aerial/gallery/08-sunset-hills.jpg';
+import { music } from '../data/music';
 
 const apps = await getApps();
 const [first, ...rest] = apps.slice(0, 3);
@@ -77,5 +78,14 @@ const [first, ...rest] = apps.slice(0, 3);
       <h2 class="section-title">Beyond code</h2>
       <p>I also fly a drone over summer festivals. <span class="go">See aerial shots &rarr;</span></p>
     </div></div>
+  </a>
+
+  <a class="music-strip wrap" href="/music/" aria-label="Music: hear my tracks">
+    <div class="covers">
+      {[music.featured, ...music.remixes.slice(0, 3)].map((t) => (
+        <Image src={t.cover} width={96} height={96} alt="" />
+      ))}
+    </div>
+    <p><strong>I also make music.</strong> Techno and trance as {music.artist}. <span class="go">Hear my tracks &rarr;</span></p>
   </a>
 </Base>

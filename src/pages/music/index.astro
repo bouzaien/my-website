@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { music } from '../../data/music';
+import { site } from '../../data/site';
+
+const f = music.featured;
+---
+<Base title="Music" description={music.intro} image={f.cover}>
+  <article class="wrap music">
+    <header class="page-head">
+      <h1>Music</h1>
+      <p class="lead">{music.intro}</p>
+    </header>
+
+    <a class="track-featured" href={f.url} rel="noopener">
+      <Image src={f.cover} widths={[320, 500]} sizes="(max-width: 760px) 100vw, 320px" alt={`${f.title} cover art`} loading="eager" />
+      <div>
+        <p class="kicker">Latest release</p>
+        <h2>{f.title}</h2>
+        <p class="detail">{f.detail}</p>
+        <span class="btn btn-primary">Listen on SoundCloud</span>
+      </div>
+    </a>
+
+    <h2 class="section-title music-h">Remixes</h2>
+    <div class="track-grid">
+      {music.remixes.map((t) => (
+        <a class="track" href={t.url} rel="noopener">
+          <Image src={t.cover} widths={[240, 480]} sizes="(max-width: 760px) 50vw, 240px" alt={`${t.title} cover art`} />
+          <h3>{t.title}</h3>
+          <p class="detail">{t.detail}</p>
+        </a>
+      ))}
+    </div>
+
+    <h2 class="section-title music-h">Releases</h2>
+    <div class="track-grid">
+      {music.releases.map((t) => (
+        <a class="track" href={t.url} rel="noopener">
+          <Image src={t.cover} widths={[240, 480]} sizes="(max-width: 760px) 50vw, 240px" alt={`${t.title} cover art`} />
+          <h3>{t.title}</h3>
+          <p class="detail">{t.detail}</p>
+        </a>
+      ))}
+    </div>
+
+    <p class="music-more">More tracks and DJ mixes on <a href={site.links.soundcloud} rel="noopener">SoundCloud (@muka_bzn)</a>.</p>
+  </article>
+</Base>

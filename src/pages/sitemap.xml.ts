@@ -5,7 +5,7 @@ import { getApps, getPosts, getSchoolProjects } from '../lib/collections';
 
 export async function GET(context: APIContext) {
   const paths = [
-    '/', '/portfolio/', '/aerial/', '/post/', '/school-projects/', '/courses/', '/certificates/',
+    '/', '/portfolio/', '/aerial/', '/music/', '/post/', '/school-projects/', '/courses/', '/certificates/',
     ...(await getApps()).map((e) => `/project/${e.id}/`),
     ...(await getSchoolProjects()).map((e) => `/project/${e.id}/`),
     ...(await getPosts()).map((e) => `/post/${e.id}/`),
