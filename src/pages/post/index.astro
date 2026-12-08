@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/collections';
+import { featuredImage } from '../../lib/media';
+import { formatDate } from '../../data/site';
+const posts = await getPosts();
+---
+<Base title="Posts" description="Notebooks and write-ups on machine learning, data analysis and visualization.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Posts</h1>
+      <p class="lead">Notebooks and write-ups from my studies: machine learning, data analysis and visualization.</p>
+    </header>
+    <ul class="list">
+      {posts.map((p) => {
+        const img = featuredImage('post', p.id);
+        return (
+          <li>
+            <a class="row" href={`/post/${p.id}/`}>
+              <div>
+                <p class="meta"><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></p>
+                <h2>{p.data.title}</h2>
+                <p>{p.data.summary}</p>
+              </div>
+              {img && <Image src={img} width={440} alt="" format="webp" />}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</Base>

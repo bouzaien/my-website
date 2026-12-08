@@ -1,0 +1,53 @@
+---
+// One app or school project. App pages are MDX so they can place <Demo> and <Screens>.
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Demo from '../../components/Demo.astro';
+import Screens from '../../components/Screens.astro';
+import { featuredImage } from '../../lib/media';
+import { isApp, splitTitle } from '../../lib/text';
+import { coauthors } from '../../data/site';
+
+export async function getStaticPaths() {
+  const all = await getCollection('project');
+  return all.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const app = isApp(entry.data.tags);
+const { name, kicker } = splitTitle(entry.data.title);
+const img = featuredImage('project', entry.id);
+const abs = (u: string) => (/^https?:/.test(u) ? u : `/${u.replace(/^\//, '')}`);
+const links = [
+  ...entry.data.links.map((l) => ({ name: l.name, url: l.url })),
+  ...(entry.data.url_pdf ? [{ name: 'Report (PDF)', url: abs(entry.data.url_pdf) }] : []),
+  ...(entry.data.url_code ? [{ name: 'Code', url: entry.data.url_code }] : []),
+  ...(entry.data.url_video ? [{ name: 'Video', url: entry.data.url_video }] : []),
+];
+const others = entry.data.authors.filter((a) => a !== 'admin').map((a) => coauthors[a] ?? a);
+---
+<Base title={name} description={entry.data.summary} image={img}>
+  <article class="wrap">
+    <header class="page-head">
+      {kicker && <span class="kicker">{kicker}</span>}
+      <h1>{name}</h1>
+      <p class="lead">{entry.data.summary}</p>
+      {others.length > 0 && <p class="meta" style="margin-top:12px">With {others.join(' and ')}</p>}
+      {links.length > 0 && (
+        <div class="actions">
+          {links.map((l, i) => <a class={i === 0 ? 'btn btn-primary' : 'btn'} href={l.url} rel="noopener">{l.name}</a>)}
+        </div>
+      )}
+    </header>
+    {img && (
+      <figure class="hero-shot">
+        <Image src={img} widths={[640, 1080]} sizes="(max-width: 1080px) 100vw, 1032px" alt={entry.data.image?.caption ?? name} format="webp" />
+      </figure>
+    )}
+    <div class="prose wide">
+      <Content components={{ Demo, Screens }} />
+    </div>
+    <a class="back" href={app ? '/portfolio/' : '/school-projects/'}>&larr; {app ? 'All apps' : 'All school projects'}</a>
+  </article>
+</Base>

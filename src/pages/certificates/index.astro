@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { certificates, monthYear } from '../../data/site';
+---
+<Base title="Certificates" description="Online learning certificates and other achievements.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Certificates</h1>
+      <p class="lead">Online learning certificates and other achievements.</p>
+    </header>
+    <ul class="list">
+      {certificates.map((c) => (
+        <li class="cert">
+          <p class="meta">{monthYear(c.date)} · {c.organizationUrl ? <a href={c.organizationUrl} rel="noopener">{c.organization}</a> : c.organization}</p>
+          <h2>{c.title}</h2>
+          <p>{c.description}</p>
+          {(c.url || c.certificateUrl) && (
+            <div class="links">
+              {c.url && <a href={c.url} rel="noopener">Details</a>}
+              {c.certificateUrl && <a href={c.certificateUrl} rel="noopener">Certificate</a>}
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

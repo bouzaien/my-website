@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import AppCard from '../../components/AppCard.astro';
+import { getApps } from '../../lib/collections';
+const apps = await getApps();
+---
+<Base title="Apps" description="Applications I've designed and built: real-time web apps, PWAs and full-stack platforms.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Apps</h1>
+      <p class="lead">Selected applications I've designed and built, from real-time party queues to offline-first PWAs.</p>
+    </header>
+    <div class="grid" style="margin-bottom:72px">{apps.map((e) => <AppCard entry={e} />)}</div>
+  </div>
+</Base>

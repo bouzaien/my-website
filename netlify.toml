@@ -1,30 +1,36 @@
 [build]
-  command = "hugo --gc --minify -b $URL"
-  publish = "public"
+  command = "npm run build"
+  publish = "dist"
 
 [build.environment]
-  HUGO_VERSION = "0.122.0"
-  HUGO_ENABLEGITINFO = "false"
-  NODE_VERSION = "22"
-
-[context.production.environment]
-  HUGO_ENV = "production"
-
-[context.deploy-preview]
-  command = "hugo --gc --minify --buildFuture -b $DEPLOY_PRIME_URL"
-
-[context.branch-deploy]
-  command = "hugo --gc --minify -b $DEPLOY_PRIME_URL"
+  NODE_VERSION = "24"
+  ASTRO_TELEMETRY_DISABLED = "1"
 
 [[headers]]
-  for = "*.webmanifest"
+  for = "/index.webmanifest"
   [headers.values]
     Content-Type = "application/manifest+json; charset=UTF-8"
 
 [[headers]]
-  for = "index.xml"
+  for = "/*.xml"
   [headers.values]
-    Content-Type = "application/rss+xml"
+    Content-Type = "application/xml; charset=UTF-8"
+
+[[headers]]
+  for = "/index.xml"
+  [headers.values]
+    Content-Type = "application/rss+xml; charset=UTF-8"
+
+[[headers]]
+  for = "/post/index.xml"
+  [headers.values]
+    Content-Type = "application/rss+xml; charset=UTF-8"
+
+# Fingerprinted build assets never change: cache them for a year.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
   for = "/*"
@@ -33,6 +39,7 @@
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
-    # Enforced: tested on every page type (home, portfolio, projects with videos, courses, a post with math)
-    # with cookies accepted, so Google Tag Manager and Analytics load too. Nothing was blocked.
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; media-src 'self' data:; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+    # No third-party scripts: every script is a file served from this site. Images may come from
+    # https: hosts because a few old posts embed pictures (Wikimedia, EURECOM logo, Buy Me a Coffee button).
+    # Inline styles stay allowed for the tables in the notebook posts.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"

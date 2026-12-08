@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { getSchoolProjects } from '../../lib/collections';
+import { featuredImage } from '../../lib/media';
+const projects = await getSchoolProjects();
+---
+<Base title="School projects" description="Projects from my engineering studies at IMT Atlantique, EURECOM and ETH Zürich.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>School projects</h1>
+      <p class="lead">Projects from my engineering studies at IMT Atlantique, EURECOM and ETH Zürich.</p>
+    </header>
+    <ul class="list">
+      {projects.map((p) => {
+        const img = featuredImage('project', p.id);
+        return (
+          <li>
+            <a class="row" href={`/project/${p.id}/`}>
+              <div>
+                <p class="meta">{p.data.date.getUTCFullYear()}</p>
+                <h2>{p.data.title}</h2>
+                <p>{p.data.summary}</p>
+              </div>
+              {img && <Image src={img} width={440} alt="" format="webp" />}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</Base>

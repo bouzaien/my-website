@@ -1,0 +1,44 @@
+---
+// Courses & notes: overview at /courses/, a page per school and per term, with a sidebar like the old docs layout.
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { courseNav } from '../../data/site';
+
+export async function getStaticPaths() {
+  const all = await getCollection('courses');
+  return all.map((entry) => ({ params: { slug: entry.id === 'overview' ? undefined : entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const { Content } = await render(entry);
+const byId = new Map(all.map((e) => [e.id, e]));
+const href = (id: string) => (id === 'overview' ? '/courses/' : `/courses/${id}/`);
+const here = (id: string) => (id === entry.id ? 'page' : undefined);
+const school = courseNav.find((s) => s.id === entry.id);
+const empty = !entry.body?.trim();
+const title = entry.id === 'overview' ? 'Courses & notes' : entry.data.title;
+---
+<Base title={title} description="Courses from my engineering studies, with links to my notes, labs and projects.">
+  <div class="wrap docs">
+    <nav class="docs-nav" aria-label="Courses">
+      <ul>
+        {courseNav.map((s) => (
+          <li>
+            {s.noPage ? <span>{s.label}</span> : <a href={href(s.id)} aria-current={here(s.id)}>{s.label}</a>}
+            {s.children && (
+              <ul>{s.children.map((c) => <li><a href={href(c)} aria-current={here(c)}>{byId.get(c)?.data.title ?? c}</a></li>)}</ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <article>
+      <header class="page-head"><h1>{title}</h1></header>
+      <div class="prose">
+        <Content />
+        {empty && school?.children && (
+          <ul>{school.children.map((c) => <li><a href={href(c)}>{byId.get(c)?.data.title ?? c}</a></li>)}</ul>
+        )}
+      </div>
+    </article>
+  </div>
+</Base>
