@@ -383,7 +383,6 @@ Then, we will make some optimizations to get more than 99% of accuracy.
 For more informations, here is a list of results: http://rodrigob.github.io/are_we_there_yet/build/classification_datasets_results.html
 
 
-<img src="lenet.png" width="800" height="600" align="center">
 
 
 
@@ -622,13 +621,6 @@ with tf.Session() as session:
     
 
 
-Using TensorBoard to visualise and save loss and accuracy curves. 
-
-<img src="MNIST_figures/acc_label.png" align="center">
-<img src="MNIST_figures/acc.svg" width="800" height="600" align="center">
-
-<img src="MNIST_figures/loss_label.png" align="center">
-<img src="MNIST_figures/loss.svg" width="800" height="600" align="center">
 
 ## Improve the LeNET 5 Optimization
 
@@ -644,9 +636,6 @@ Using TensorBoard to visualise and save loss and accuracy curves.
 
 Using the same dataset to train and test both models, we can see that the model based on the AdamOptimizer performs better than the Gradient one. In fact, using the AdamOptimizer, the testing accuracy reaches $99.0\%$ versus an accuray equals to $95.7\%$ for the Gradient Descent model.<br>
 However, the training time of the AdamOptimizer model is a bit longer ($13s$ more) than the Gradient Descent one. Which is a great tradoff between accuracy and training time.
-
-<img src="MNIST_figures/acc_label.png" align="center">
-<img src="MNIST_figures/time.svg" width="800" height="600" align="center">
 
 
 ```python

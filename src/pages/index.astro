@@ -29,7 +29,7 @@ const [first, ...rest] = apps.slice(0, 3);
     <h2 class="section-title" id="apps-title">Apps</h2>
     <p class="section-sub">Selected applications I've designed and built.</p>
     <div class="featured">
-      {first && <AppCard entry={first} size="big" />}
+      {first && <AppCard entry={first} size="big" eager />}
       <div class="side">{rest.map((e) => <AppCard entry={e} size="small" showSummary={false} />)}</div>
     </div>
     <a class="more-link" href="/portfolio/">See all {apps.length} apps &rarr;</a>

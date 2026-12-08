@@ -5,8 +5,11 @@ import type { CollectionEntry } from 'astro:content';
 import { featuredImage } from '../lib/media';
 import { splitTitle } from '../lib/text';
 
-interface Props { entry: CollectionEntry<'project'>; size?: 'big' | 'small' | 'grid'; showSummary?: boolean }
-const { entry, size = 'grid', showSummary = true } = Astro.props;
+// level: heading level of the card title, so pages keep a h1 > h2 > h3 outline.
+// eager: the first card above the fold loads at once and with high priority (it is often the LCP image).
+interface Props { entry: CollectionEntry<'project'>; size?: 'big' | 'small' | 'grid'; showSummary?: boolean; level?: 2 | 3; eager?: boolean }
+const { entry, size = 'grid', showSummary = true, level = 3, eager = false } = Astro.props;
+const Heading = `h${level}`;
 const { name, kicker } = splitTitle(entry.data.title);
 const img = featuredImage('project', entry.id);
 const tags = entry.data.tags.filter((t) => t !== 'Apps').slice(0, 4);
@@ -14,10 +17,10 @@ const widths = size === 'big' ? [480, 760, 1100] : [400, 640, 900];
 const sizes = size === 'big' ? '(max-width: 760px) 100vw, 640px' : '(max-width: 760px) 100vw, 420px';
 ---
 <a class={`card card-${size}`} href={`/project/${entry.id}/`}>
-  {img && <Image src={img} widths={widths} sizes={sizes} alt={entry.data.image?.caption ?? name} format="webp" quality={80} loading="lazy" />}
+  {img && <Image src={img} widths={widths} sizes={sizes} alt={entry.data.image?.caption ?? name} format="webp" quality={80} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />}
   <div class="card-body">
     {kicker && <span class="kicker">{kicker}</span>}
-    <h3>{name}</h3>
+    <Heading class="card-title">{name}</Heading>
     {showSummary && <p>{entry.data.summary}</p>}
     {tags.length > 0 && <ul class="tags" aria-label="Technologies">{tags.map((t) => <li>{t}</li>)}</ul>}
   </div>

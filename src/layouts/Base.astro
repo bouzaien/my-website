@@ -7,6 +7,7 @@ import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 import icon from '../assets/icon.png';
 import shareCard from '../assets/share-card.jpg';
+import avatar from '../assets/avatar.jpg';
 import '../styles/global.css';
 
 interface Props { title?: string; description?: string; image?: ImageMetadata; type?: 'website' | 'article' }
@@ -16,6 +17,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = await getImage({ src: image ?? shareCard, width: 1200, format: 'jpg', quality: 82 });
 const favicon = await getImage({ src: icon, width: 32, height: 32, format: 'png' });
 const touchIcon = await getImage({ src: icon, width: 180, height: 180, format: 'png' });
+// Structured data for search engines, on the home page only: who the site is about and their profiles.
+// type="application/ld+json" is data, not script, so the script-src 'self' policy doesn't apply to it.
+const isHome = Astro.url.pathname === '/';
+const photo = isHome ? await getImage({ src: avatar, width: 400, format: 'jpg' }) : undefined;
+const personLd = isHome && JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  url: Astro.site?.href,
+  image: photo && new URL(photo.src, Astro.site).href,
+  sameAs: [site.links.linkedin, site.links.github, site.links.soundcloud, 'https://www.instagram.com/muka_bzn/'],
+});
 ---
 <!doctype html>
 <html lang="en" data-theme="dark">
@@ -40,6 +54,7 @@ const touchIcon = await getImage({ src: icon, width: 180, height: 180, format: '
     <meta property="og:image" content={new URL(og.src, Astro.site).href} />
     <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
+    {personLd && <script is:inline type="application/ld+json" set:html={personLd} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

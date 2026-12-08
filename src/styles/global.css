@@ -125,11 +125,11 @@ h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
 .card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--acc) 45%, var(--line)); }
 .card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; border-bottom: 1px solid var(--line); }
 .card-body { padding: 18px 20px 20px; }
-.card h3 { margin: 0 0 4px; font-size: 20px; letter-spacing: -.01em; }
+.card .card-title { margin: 0 0 4px; font-size: 20px; letter-spacing: -.01em; }
 .card p { margin: 0; color: var(--mut); font-size: 15px; }
 .card-big { height: 100%; }
 .card-big img { flex: 1; aspect-ratio: auto; min-height: 260px; object-position: left center; }
-.card-big h3 { font-size: 26px; }
+.card-big .card-title { font-size: 26px; }
 .card-small img { aspect-ratio: 16 / 6.5; }
 .featured { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 20px; }
 .featured .side { display: grid; gap: 20px; }

@@ -2,7 +2,7 @@
 title: 'Plankton Recognition'
 
 # subtitle: Learn how to blog in Academic using Jupyter notebooks
-summary: "In this challenge, we are going to predict the final price of each house. We are given 2 data sets: train and test. Each data set contain many features that we will explore, try to find eventual correlations beween them and select the most useful ones to predict the house price. Finally, we will test and compare a few models trained on this data in order to select the model with the best performance."
+summary: "Classifying ~240K grayscale plankton images from the bay of Villefranche: data exploration, preprocessing and augmentation, then models trained on the images and on the extracted features."
 
 authors:
 - admin

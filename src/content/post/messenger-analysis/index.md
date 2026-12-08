@@ -35,7 +35,7 @@ links:
   name: "Reddit"
   url: https://www.reddit.com/r/dataisbeautiful/comments/caa9il/more_than_8_years_of_messages_between_my/
 ---
-<img src="Diapositive1.JPG">
+![Title slide: messenger analysis](./Diapositive1.JPG)
 
 I downloaded my data from Facebook in a .json format. I used Python with Jupyter Notebook to play with data.
 
@@ -219,11 +219,11 @@ df.head()
 df.to_excel("output.xlsx", engine='xlsxwriter')
 ```
 
-<img src="Diapositive2.JPG">
+![Summary of more than 8 years of messages: totals, averages, busiest day, weekday and hour](./Diapositive2.JPG)
 
-<img src="Diapositive3.JPG">
+![Top 5 words and top 5 symbols by occurrence](./Diapositive3.JPG)
 
-<img src="Diapositive6.JPG">
+![Running total of messages over time](./Diapositive6.JPG)
 
 
 ```python
@@ -290,7 +290,7 @@ dfBySender.head()
 # dfBySender.plot.pie(y='count', figsize=(5, 5))
 ```
 
-<img src="Diapositive4.JPG">
+![Pie chart of messages by sender](./Diapositive4.JPG)
 
 
 ```python
@@ -392,7 +392,7 @@ print(dfByDate['count'].mean())
 # dfByDate.cumsum()['count'].plot()
 ```
 
-<img src="Diapositive5.JPG">
+![Daily message and character counts from 2010 to 2019, coloured by year](./Diapositive5.JPG)
 
 
 ```python
@@ -482,7 +482,7 @@ dfByMonth.head()
 # sns.heatmap(messages, annot=False, ax=ax, cmap='YlGnBu')
 ```
 
-<img src="Diapositive8.JPG">
+![Heatmap of messages per month and year](./Diapositive8.JPG)
 
 
 ```python
@@ -555,7 +555,7 @@ dfByYear.head()
 
 
 
-<img src="Diapositive7.JPG">
+![Bar chart of messages per year](./Diapositive7.JPG)
 
 
 ```python
@@ -649,7 +649,7 @@ dfByWeekday
 # dfByDateWeekday.head()
 ```
 
-<img src="Diapositive9.JPG">
+![Messages per weekday, split by sender](./Diapositive9.JPG)
 
 
 ```python
@@ -742,6 +742,6 @@ dfByHour.head()
 # dfByHour['count'].plot.bar()
 ```
 
-<img src="Diapositive10.JPG">
+![Messages per hour of the day](./Diapositive10.JPG)
 
 Reddit Post: https://www.reddit.com/r/dataisbeautiful/comments/caa9il/more_than_8_years_of_messages_between_my/

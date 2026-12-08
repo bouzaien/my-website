@@ -15,9 +15,18 @@ const href = (id: string) => (id === 'overview' ? '/courses/' : `/courses/${id}/
 const here = (id: string) => (id === entry.id ? 'page' : undefined);
 const school = courseNav.find((s) => s.id === entry.id);
 const empty = !entry.body?.trim();
-const title = entry.id === 'overview' ? 'Courses & notes' : entry.data.title;
+const schoolOf = courseNav.find((s) => s.id === entry.id.split('/')[0]);
+const isTerm = entry.id.includes('/');
+const title = entry.id === 'overview' ? 'Courses & notes' : isTerm ? `${schoolOf?.label}, ${entry.data.title}` : entry.data.title;
+// One description per page, so search results can tell the school and term pages apart.
+const description =
+  entry.id === 'overview'
+    ? 'Courses from my engineering studies at ETH Zürich, EURECOM and IMT Atlantique, with links to my notes, labs and projects.'
+    : isTerm
+      ? `Courses I took at ${schoolOf?.label} in ${entry.data.title}, with links to my notes, labs and projects.`
+      : `Courses I took at ${schoolOf?.label}, by term, with links to my notes, labs and projects.`;
 ---
-<Base title={title} description="Courses from my engineering studies, with links to my notes, labs and projects.">
+<Base title={title} description={description}>
   <div class="wrap docs">
     <nav class="docs-nav" aria-label="Courses">
       <ul>
