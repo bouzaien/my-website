@@ -37,7 +37,6 @@ url_video: ""
 #   Otherwise, set `slides = ""`.
 slides: example
 ---
-<img src="https://www.eurecom.fr/sites/all/themes/eurecom/images/home/EURECOM_logo_250x118.png">
 
 
 <br>
