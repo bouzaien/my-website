@@ -48,6 +48,7 @@ ignoreFiles = ["\\.ipynb$", ".ipynb_checkpoints$", "\\.Rmd$", "\\.Rmarkdown$", "
 [outputFormats.WebAppManifest]
   mediaType = "application/manifest+json"
   rel = "manifest"
+  baseName = "index"  # The page head links index.webmanifest; newer Hugo defaults to "manifest".
 
 [markup]
   defaultMarkdownHandler = "goldmark"
