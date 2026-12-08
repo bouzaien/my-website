@@ -82,7 +82,7 @@ const [first, ...rest] = apps.slice(0, 3);
 
   <a class="music-strip wrap" href="/music/" aria-label="Music: hear my tracks">
     <div class="covers">
-      {[music.featured, ...music.remixes.slice(0, 3)].map((t) => (
+      {[music.featured, ...music.sections[0].tracks.slice(0, 3)].map((t) => (
         <Image src={t.cover} width={96} height={96} alt="" />
       ))}
     </div>
