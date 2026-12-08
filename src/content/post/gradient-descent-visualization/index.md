@@ -201,7 +201,7 @@ grad(fun=f,
 As we can see, if we increase the step size ($\gamma$) from $0.05$ to $0.2$ we can converge to the minimum very fast ($36$ iterations instead of $155$). But after increasing the step size to $0.5$ the algorithm seems not to converge (at least after $10,000$ iterations).
 
 ## <center>$g(x,y)=(1-x)^2+100*(y-x^2)^2$</center></br>
-<center><img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Rosenbrock_function.svg"></center>
+<center><img src="https://upload.wikimedia.org/wikipedia/commons/3/32/Rosenbrock_function.svg" alt="3D plot of the Rosenbrock function"></center>
 
 
 ```python
