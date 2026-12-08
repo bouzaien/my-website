@@ -18,7 +18,7 @@ const sc = (path: string) => `https://soundcloud.com/${path}`;
 
 export const music = {
   artist: 'Müka',
-  intro: 'Away from code, I produce and DJ techno and trance as Müka, with Ableton Live.',
+  intro: 'Away from code, I produce and DJ electronic music as Müka, with Ableton Live.',
   featured: {
     title: 'Dance or Die', detail: 'Original track · 2026', url: sc('muka_bzn/dance-or-die'), cover: danceOrDie,
   } satisfies Track,
