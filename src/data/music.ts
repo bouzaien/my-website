@@ -26,7 +26,7 @@ export const music = {
     {
       title: 'On labels',
       tracks: [
-        { title: 'Squelching Body', detail: 'Premiere on Obscuur · 2024', url: sc('obscuurrecords/premiere-muka-squelching-body'), cover: squelchingBody },
+        { title: 'Squelching Body', detail: 'Rave+ · premiere on Obscuur · 2024', url: sc('obscuurrecords/premiere-muka-squelching-body'), cover: squelchingBody },
         { title: 'Cotton Candy', detail: 'Original Mix · DSR Digital · 2023', url: sc('dsrdigital/mu-ka-cotton-candy-original'), cover: cottonCandy },
         { title: 'No Way To Hide', detail: 'Premiere · Underground Independent Records · 2023', url: sc('theunderground23/muka-no-way-to-hide-contrastive-peps-ep'), cover: noWayToHide },
         { title: 'Lowice - Trancerium', detail: 'Müka Remix · premiere · 2025', url: sc('muka_bzn/lowice-trancerium-muka-remix'), cover: trancerium },
