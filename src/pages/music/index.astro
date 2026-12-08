@@ -1,0 +1,43 @@
+---
+import Player from '../../components/Player.astro';
+import Base from '../../layouts/Base.astro';
+import { music } from '../../data/music';
+import { site } from '../../data/site';
+
+const f = music.featured;
+---
+<Base title="Music" description={music.intro} image={f.cover}>
+  <article class="wrap music">
+    <header class="page-head">
+      <h1>Music</h1>
+      <p class="lead">{music.intro}</p>
+    </header>
+
+    <div class="track-featured">
+      <Player track={f} widths={[320, 500]} sizes="(max-width: 760px) 100vw, 320px" eager />
+      <div>
+        <p class="kicker">Latest release</p>
+        <h2>{f.title}</h2>
+        <p class="detail">{f.detail}</p>
+        <a class="btn" href={f.url} rel="noopener">Open on SoundCloud</a>
+      </div>
+    </div>
+
+    {music.sections.map((sec) => (
+      <section>
+        <h2 class="section-title music-h">{sec.title}</h2>
+        <div class="track-grid">
+          {sec.tracks.map((t) => (
+            <div class="track">
+              <Player track={t} widths={[240, 480]} sizes="(max-width: 760px) 50vw, 240px" />
+              <h3><a href={t.url} rel="noopener">{t.title}</a></h3>
+              <p class="detail">{t.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <p class="music-more">More tracks and DJ mixes on <a href={site.links.soundcloud} rel="noopener">SoundCloud (@muka_bzn)</a>.</p>
+  </article>
+</Base>

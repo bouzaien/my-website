@@ -85,3 +85,25 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     v.controls = true;
   });
 }
+
+// Music page: click-to-play. The SoundCloud player only loads after a click, one track at a time.
+let playing: HTMLElement | null = null;
+document.querySelectorAll<HTMLElement>('.player').forEach((box) => {
+  box.querySelector('.play')?.addEventListener('click', () => {
+    if (playing && playing !== box) {
+      playing.querySelector('iframe')?.remove();
+      playing.classList.remove('is-playing');
+    }
+    const params = new URLSearchParams({
+      url: box.dataset.sc ?? '', auto_play: 'true', visual: 'true',
+      show_comments: 'false', show_reposts: 'false', hide_related: 'true', show_teaser: 'false',
+    });
+    const frame = document.createElement('iframe');
+    frame.src = `https://w.soundcloud.com/player/?${params}`;
+    frame.title = `SoundCloud player: ${box.dataset.title ?? ''}`;
+    frame.allow = 'autoplay; encrypted-media';
+    box.append(frame);
+    box.classList.add('is-playing');
+    playing = box;
+  });
+});

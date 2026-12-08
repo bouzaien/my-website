@@ -5,9 +5,8 @@ import AppCard from '../components/AppCard.astro';
 import { getApps } from '../lib/collections';
 import { about, site, experience, education, monthYear } from '../data/site';
 import avatar from '../assets/avatar.jpg';
-import aerial1 from '../content/aerial/gallery/05-star-tents.jpg';
-import aerial2 from '../content/aerial/gallery/01-chateau-blue-hour.jpg';
-import aerial3 from '../content/aerial/gallery/08-sunset-hills.jpg';
+import aerialCover from '../content/aerial/gallery/03-village-lake.jpg';
+import { music } from '../data/music';
 
 const apps = await getApps();
 const [first, ...rest] = apps.slice(0, 3);
@@ -18,6 +17,7 @@ const [first, ...rest] = apps.slice(0, 3);
     <div>
       <h1>{about.headline}</h1>
       {about.bio.map((p) => <p class="lead">{p}</p>)}
+      <p class="lead">Outside work, I <a href="/aerial/">capture the world from above</a> and <a href="/music/">make electronic music</a> as {music.artist}.</p>
       <div class="actions">
         <a class="btn btn-primary" href="/portfolio/">See my apps</a>
         <a class="btn" href="#contact">Contact me</a>
@@ -69,13 +69,33 @@ const [first, ...rest] = apps.slice(0, 3);
     </div>
   </section>
 
-  <a class="aerial-band" href="/aerial/" aria-label="Beyond code: see aerial shots">
-    <Image src={aerial1} widths={[640, 1000, 1400]} sizes="(max-width: 760px) 100vw, 50vw" alt="" />
-    <Image src={aerial2} widths={[400, 700]} sizes="25vw" alt="" />
-    <Image src={aerial3} widths={[400, 700]} sizes="25vw" alt="" />
-    <div class="cap"><div class="wrap">
-      <h2 class="section-title">Beyond code</h2>
-      <p>I also fly a drone over summer festivals. <span class="go">See aerial shots &rarr;</span></p>
-    </div></div>
-  </a>
+  <section class="wrap section" id="beyond" aria-labelledby="beyond-title">
+    <h2 class="section-title" id="beyond-title">Beyond code</h2>
+    <p class="section-sub">What I do when I'm not writing code.</p>
+    <div class="beyond">
+      <a class="beyond-card" href="/aerial/">
+        <div class="media"><Image src={aerialCover} widths={[480, 800, 1100]} sizes="(max-width: 760px) 100vw, 560px" alt="Aerial view of a village and its lake in the evening light" /></div>
+        <div class="body">
+          <h3>Aerial</h3>
+          <p>Drone films and photos, shot and edited by me.</p>
+          <span class="go">See aerial shots &rarr;</span>
+        </div>
+      </a>
+      <a class="beyond-card" href="/music/">
+        <div class="media music-media">
+          <Image class="blur" src={music.featured.cover} width={400} alt="" />
+          <div class="stack">
+            {[music.featured, ...music.sections[0].tracks.slice(0, 2)].map((t) => (
+              <Image src={t.cover} width={240} height={240} alt="" />
+            ))}
+          </div>
+        </div>
+        <div class="body">
+          <h3>Music</h3>
+          <p>Electronic music as {music.artist}, released on labels like Rave+ and DSR Digital.</p>
+          <span class="go">Hear my tracks &rarr;</span>
+        </div>
+      </a>
+    </div>
+  </section>
 </Base>

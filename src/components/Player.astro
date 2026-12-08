@@ -1,0 +1,15 @@
+---
+// Click-to-play cover for a SoundCloud track. Nothing from SoundCloud loads until the
+// play button is pressed; scripts/site.ts then swaps the cover for SoundCloud's player.
+import { Image } from 'astro:assets';
+import type { Track } from '../data/music';
+
+interface Props { track: Track; widths: number[]; sizes: string; eager?: boolean }
+const { track, widths, sizes, eager = false } = Astro.props;
+---
+<div class="player" data-sc={track.url} data-title={track.title}>
+  <Image src={track.cover} widths={widths} sizes={sizes} alt={`${track.title} cover art`} loading={eager ? 'eager' : 'lazy'} />
+  <button type="button" class="play" aria-label={`Play ${track.title}`}>
+    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+  </button>
+</div>

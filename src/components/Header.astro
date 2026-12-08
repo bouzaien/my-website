@@ -1,5 +1,5 @@
 ---
-// Top bar: About, Apps, Experience, Aerial, More (Posts, School projects, Courses & notes, Certificates), Contact.
+// Top bar: About, Apps, Experience, Aerial, Music, More (Posts, School projects, Courses & notes, Certificates), Contact.
 // On phones the links fold into a menu button. Behaviour lives in scripts/site.ts.
 const path = Astro.url.pathname;
 const current = (href: string) => (href !== '/' && path.startsWith(href) ? 'page' : undefined);
@@ -19,6 +19,7 @@ const inMore = more.some((m) => path.startsWith(m.href));
       <a href="/portfolio/" aria-current={current('/portfolio/') ?? current('/project/')}>Apps</a>
       <a href="/#experience">Experience</a>
       <a href="/aerial/" aria-current={current('/aerial/')}>Aerial</a>
+      <a href="/music/" aria-current={current('/music/')}>Music</a>
       <div class="more">
         <button type="button" class="more-btn" aria-expanded="false" aria-controls="more-menu" data-active={inMore ? '' : undefined}>
           More <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>

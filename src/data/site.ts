@@ -10,6 +10,7 @@ export const site = {
   links: {
     linkedin: 'https://www.linkedin.com/in/mokhles-bouzaien/',
     github: 'https://github.com/bouzaien',
+    soundcloud: 'https://soundcloud.com/muka_bzn',
     cv: '/files/cv.pdf',
   },
 };
