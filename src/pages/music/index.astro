@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import Player from '../../components/Player.astro';
 import Base from '../../layouts/Base.astro';
 import { music } from '../../data/music';
 import { site } from '../../data/site';
@@ -13,26 +13,26 @@ const f = music.featured;
       <p class="lead">{music.intro}</p>
     </header>
 
-    <a class="track-featured" href={f.url} rel="noopener">
-      <Image src={f.cover} widths={[320, 500]} sizes="(max-width: 760px) 100vw, 320px" alt={`${f.title} cover art`} loading="eager" />
+    <div class="track-featured">
+      <Player track={f} widths={[320, 500]} sizes="(max-width: 760px) 100vw, 320px" eager />
       <div>
         <p class="kicker">Latest release</p>
         <h2>{f.title}</h2>
         <p class="detail">{f.detail}</p>
-        <span class="btn btn-primary">Listen on SoundCloud</span>
+        <a class="btn" href={f.url} rel="noopener">Open on SoundCloud</a>
       </div>
-    </a>
+    </div>
 
     {music.sections.map((sec) => (
       <section>
         <h2 class="section-title music-h">{sec.title}</h2>
         <div class="track-grid">
           {sec.tracks.map((t) => (
-            <a class="track" href={t.url} rel="noopener">
-              <Image src={t.cover} widths={[240, 480]} sizes="(max-width: 760px) 50vw, 240px" alt={`${t.title} cover art`} />
-              <h3>{t.title}</h3>
+            <div class="track">
+              <Player track={t} widths={[240, 480]} sizes="(max-width: 760px) 50vw, 240px" />
+              <h3><a href={t.url} rel="noopener">{t.title}</a></h3>
               <p class="detail">{t.detail}</p>
-            </a>
+            </div>
           ))}
         </div>
       </section>

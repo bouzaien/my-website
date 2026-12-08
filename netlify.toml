@@ -42,4 +42,4 @@
     # No third-party scripts: every script is a file served from this site. Images may come from
     # https: hosts because a few old posts embed pictures (Wikimedia, EURECOM logo, Buy Me a Coffee button).
     # Inline styles stay allowed for the tables in the notebook posts.
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; media-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-src 'self' https://w.soundcloud.com"
