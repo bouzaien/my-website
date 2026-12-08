@@ -1,0 +1,64 @@
+---
+// Page shell: metadata, header, footer, lightbox and the one site script.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import icon from '../assets/icon.png';
+import avatar from '../assets/avatar.jpg';
+import '../styles/global.css';
+
+interface Props { title?: string; description?: string; image?: ImageMetadata; type?: 'website' | 'article' }
+const { title, description = site.description, image, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = await getImage({ src: image ?? avatar, width: 1200, format: 'jpg', quality: 82 });
+const favicon = await getImage({ src: icon, width: 32, height: 32, format: 'png' });
+const touchIcon = await getImage({ src: icon, width: 180, height: 180, format: 'png' });
+---
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0d0d0f" />
+    <script is:inline src="/theme-init.js"></script>
+    <link rel="icon" type="image/png" sizes="32x32" href={favicon.src} />
+    <link rel="apple-touch-icon" href={touchIcon.src} />
+    <link rel="manifest" href="/index.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name}: posts`} href="/post/index.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(og.src, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+      <figure>
+        <img alt="" />
+        <figcaption></figcaption>
+      </figure>
+      <button type="button" class="lb-btn lb-prev" aria-label="Previous image">&#8249;</button>
+      <button type="button" class="lb-btn lb-next" aria-label="Next image">&#8250;</button>
+      <button type="button" class="lb-btn lb-close" aria-label="Close">&times;</button>
+    </dialog>
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

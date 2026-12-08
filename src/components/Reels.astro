@@ -1,0 +1,25 @@
+---
+// Vertical aerial films with sound (replaces the Hugo `reels` shortcode). Nothing downloads until play.
+import { getImage } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import { reel } from '../lib/media';
+
+const entry = await getEntry('aerial', 'aerial');
+const items = await Promise.all(
+  (entry?.data.reels ?? []).map(async (r) => {
+    const { src, poster } = reel(r.file);
+    const p = poster ? await getImage({ src: poster, width: Math.min(poster.width, 720), format: 'jpg', quality: 80 }) : undefined;
+    return { ...r, src, poster: p?.src };
+  }),
+);
+---
+<div class="reels">
+  {items.filter((r) => r.src).map((r) => (
+    <figure class="reel">
+      <video controls playsinline preload="none" poster={r.poster} aria-label={r.caption}>
+        <source src={r.src} type="video/mp4" />
+      </video>
+      <figcaption>{r.caption}</figcaption>
+    </figure>
+  ))}
+</div>

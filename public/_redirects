@@ -1,0 +1,12 @@
+# Old Hugo/Wowchemy URLs that have no page on the new site: send each to the closest page.
+/authors/admin/        /#about                       301
+/authors/*             /post/                        301
+/tags/apps/            /portfolio/                   301
+/tags/*                /post/                        301
+/categories/*          /post/                        301
+/publication/*         /                             301
+/publication_types/*   /                             301
+/talk/*                /                             301
+/slides/*              /project/acoustic-treatment/  301
+/project/              /portfolio/                   301
+/index.json            /                             301

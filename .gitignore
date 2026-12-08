@@ -1,6 +1,8 @@
 # IDEs
 .idea/
+.vscode/
 
-# Hugo
-resources/
-public/
+# Astro
+node_modules/
+dist/
+.astro/

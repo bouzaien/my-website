@@ -1,0 +1,21 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Reels from '../../components/Reels.astro';
+import Screens from '../../components/Screens.astro';
+import cover from '../../content/aerial/gallery/01-chateau-blue-hour.jpg';
+
+const entry = (await getEntry('aerial', 'aerial'))!;
+const { Content } = await render(entry);
+---
+<Base title={entry.data.title} description={entry.data.summary} image={cover}>
+  <article class="wrap">
+    <header class="page-head">
+      <h1>{entry.data.title}</h1>
+      <p class="lead">{entry.data.summary}</p>
+    </header>
+    <div class="prose wide" style="padding-bottom:72px">
+      <Content components={{ Reels, Screens }} />
+    </div>
+  </article>
+</Base>

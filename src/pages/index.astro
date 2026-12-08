@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import AppCard from '../components/AppCard.astro';
+import { getApps } from '../lib/collections';
+import { about, site, experience, education, monthYear } from '../data/site';
+import avatar from '../assets/avatar.jpg';
+import aerial1 from '../content/aerial/gallery/05-star-tents.jpg';
+import aerial2 from '../content/aerial/gallery/01-chateau-blue-hour.jpg';
+import aerial3 from '../content/aerial/gallery/08-sunset-hills.jpg';
+
+const apps = await getApps();
+const [first, ...rest] = apps.slice(0, 3);
+---
+<Base>
+  <section class="wrap hero" id="about">
+    <Image class="avatar" src={avatar} width={240} height={240} alt="Mokhles Bouzaien" loading="eager" />
+    <div>
+      <h1>{about.headline}</h1>
+      {about.bio.map((p) => <p class="lead">{p}</p>)}
+      <div class="actions">
+        <a class="btn btn-primary" href="/portfolio/">See my apps</a>
+        <a class="btn" href="#contact">Contact me</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="apps" aria-labelledby="apps-title">
+    <h2 class="section-title" id="apps-title">Apps</h2>
+    <p class="section-sub">Selected applications I've designed and built.</p>
+    <div class="featured">
+      {first && <AppCard entry={first} size="big" />}
+      <div class="side">{rest.map((e) => <AppCard entry={e} size="small" showSummary={false} />)}</div>
+    </div>
+    <a class="more-link" href="/portfolio/">See all {apps.length} apps &rarr;</a>
+  </section>
+
+  <section class="wrap section" id="experience" aria-labelledby="exp-title">
+    <h2 class="section-title" id="exp-title">Experience</h2>
+    <p class="section-sub">Five years building data platforms and web applications.</p>
+    {experience.map((j) => (
+      <article class="job">
+        <div class="when">{monthYear(j.start)} to {j.end ? monthYear(j.end) : 'now'}</div>
+        <div>
+          <h3>{j.title} · <a href={j.url} rel="noopener">{j.company}</a></h3>
+          <p class="where">{j.location}</p>
+          {j.intro && <p>{j.intro}</p>}
+          {j.bullets && <ul>{j.bullets.map((b) => <li>{b}</li>)}</ul>}
+        </div>
+      </article>
+    ))}
+    <h3 class="subhead">Education</h3>
+    {education.map((e) => (
+      <article class="job">
+        <div class="when">{e.years}</div>
+        <div><h3>{e.course}</h3><p class="where">{e.institution}</p></div>
+      </article>
+    ))}
+  </section>
+
+  <section class="wrap section contact" id="contact" aria-labelledby="contact-title">
+    <h2 class="section-title" id="contact-title">Contact</h2>
+    <p>Have a project in mind or a question about one of my apps? Write to me at <a class="email" href={`mailto:${site.email}`}>{site.email}</a>, I usually reply within a few days.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href={`mailto:${site.email}`}>Email me</a>
+      <a class="btn" href={site.links.linkedin} rel="noopener">LinkedIn</a>
+      <a class="btn" href={site.links.github} rel="noopener">GitHub</a>
+      <a class="btn" href={site.links.cv}>CV (PDF)</a>
+    </div>
+  </section>
+
+  <a class="aerial-band" href="/aerial/" aria-label="Beyond code: see aerial shots">
+    <Image src={aerial1} widths={[640, 1000, 1400]} sizes="(max-width: 760px) 100vw, 50vw" alt="" />
+    <Image src={aerial2} widths={[400, 700]} sizes="25vw" alt="" />
+    <Image src={aerial3} widths={[400, 700]} sizes="25vw" alt="" />
+    <div class="cap"><div class="wrap">
+      <h2 class="section-title">Beyond code</h2>
+      <p>I also fly a drone over summer festivals. <span class="go">See aerial shots &rarr;</span></p>
+    </div></div>
+  </a>
+</Base>
